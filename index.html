@@ -12,6 +12,10 @@
     --forge: #FF5C00;
     --forge-dim: #CC4800;
     --forge-glow: rgba(255, 92, 0, 0.15);
+    --ocean: #0077B6;
+    --ocean-dim: #005F92;
+    --ocean-glow: rgba(0, 119, 182, 0.15);
+    --ocean-light: #00B4D8;
     --bg: #080808;
     --bg2: #0f0f0f;
     --bg3: #141414;
@@ -22,6 +26,86 @@
     --text-dim: #888880;
     --text-muted: #444440;
     --white: #F5F0E8;
+  }
+
+  /* LIGHT MODE */
+  [data-theme="light"] {
+    --forge: #D94F00;
+    --forge-dim: #B34200;
+    --forge-glow: rgba(217, 79, 0, 0.12);
+    --ocean: #005F92;
+    --ocean-dim: #004A73;
+    --ocean-glow: rgba(0, 95, 146, 0.12);
+    --ocean-light: #0096C7;
+    --bg: #F7F4EF;
+    --bg2: #EFEAE3;
+    --bg3: #E6E0D8;
+    --bg4: #DDD6CC;
+    --line: rgba(0,0,0,0.07);
+    --line-bright: rgba(0,0,0,0.12);
+    --text: #1A1814;
+    --text-dim: #5C5850;
+    --text-muted: #9C9890;
+    --white: #1A1814;
+  }
+
+  [data-theme="light"] body::before { opacity: 0.15; }
+
+  [data-theme="light"] nav {
+    background: rgba(247,244,239,0.95);
+  }
+
+  [data-theme="light"] .hero-title .outline {
+    -webkit-text-stroke: 1px rgba(0,0,0,0.18);
+  }
+
+  [data-theme="light"] .scroll-line {
+    background: linear-gradient(90deg, var(--forge), var(--ocean));
+  }
+
+  /* THEME TOGGLE */
+  .theme-toggle {
+    width: 44px;
+    height: 24px;
+    background: var(--bg3);
+    border: 1px solid var(--line-bright);
+    border-radius: 12px;
+    cursor: crosshair;
+    position: relative;
+    transition: background 0.3s, border-color 0.3s;
+    flex-shrink: 0;
+  }
+
+  .theme-toggle::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--forge), var(--ocean));
+    top: 3px;
+    left: 3px;
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  [data-theme="light"] .theme-toggle::after {
+    transform: translateX(20px);
+  }
+
+  .theme-toggle-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 8px;
+  }
+
+  .theme-toggle-icon {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+    user-select: none;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -147,9 +231,10 @@
 
   .hero-glow {
     position: absolute;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(ellipse, rgba(255,92,0,0.12) 0%, transparent 70%);
+    width: 700px;
+    height: 500px;
+    background: radial-gradient(ellipse at 40% 50%, rgba(255,92,0,0.1) 0%, transparent 55%),
+                radial-gradient(ellipse at 70% 50%, rgba(0,119,182,0.1) 0%, transparent 55%);
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -188,6 +273,7 @@
   }
 
   .hero-title .accent { color: var(--forge); }
+  .hero-title .accent-ocean { color: var(--ocean-light); }
 
   .hero-title .outline {
     -webkit-text-stroke: 1px rgba(255,255,255,0.2);
@@ -220,17 +306,17 @@
     font-size: 14px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    background: var(--forge);
-    color: #000;
+    background: linear-gradient(110deg, var(--forge) 0%, var(--ocean) 100%);
+    color: #fff;
     border: none;
     padding: 16px 36px;
     cursor: crosshair;
-    transition: background 0.2s, transform 0.15s;
+    transition: opacity 0.2s, transform 0.15s;
     clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
   }
 
   .btn-primary:hover {
-    background: #ff7a2e;
+    opacity: 0.88;
     transform: translateY(-2px);
   }
 
@@ -271,14 +357,10 @@
 
   .hero-stat:last-child { border-right: none; margin-right: 0; padding-right: 0; }
 
-  .stat-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 52px;
-    line-height: 1;
-    color: var(--white);
-  }
-
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 52px; line-height: 1; color: var(--white); }
   .stat-num span { color: var(--forge); }
+  .stat-num.ocean-num { color: var(--ocean-light); }
+  [data-theme="light"] .stat-num.ocean-num { color: var(--ocean); }
 
   .stat-label {
     font-size: 12px;
@@ -363,7 +445,7 @@
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 2px;
-    background: linear-gradient(90deg, var(--forge), transparent);
+    background: linear-gradient(90deg, var(--forge), var(--ocean));
   }
 
   .forge-box-label {
@@ -425,10 +507,14 @@
     position: absolute;
     bottom: 0; left: 0; right: 0;
     height: 2px;
-    background: linear-gradient(90deg, var(--forge), transparent);
+    background: linear-gradient(90deg, var(--forge), var(--ocean));
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.4s;
+  }
+
+  .product-card.ocean-card::after {
+    background: linear-gradient(90deg, var(--ocean), var(--forge));
   }
 
   .product-card:hover::after { transform: scaleX(1); }
@@ -458,53 +544,16 @@
     margin-bottom: 8px;
   }
 
-  .product-tagline {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--forge);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-  }
+  .product-tagline { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--forge); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 20px; }
+  .product-tagline.ocean { color: var(--ocean-light); }
+  [data-theme="light"] .product-tagline.ocean { color: var(--ocean); }
 
-  .product-desc {
-    font-size: 15px;
-    color: var(--text-dim);
-    line-height: 1.7;
-    margin-bottom: 32px;
-  }
-
-  .product-channels {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 32px;
-  }
-
-  .channel-pill {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    padding: 4px 12px;
-    border: 1px solid var(--line-bright);
-    color: var(--text-dim);
-    background: transparent;
-  }
-
-  .product-link {
-    font-family: 'Rajdhani', sans-serif;
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--forge);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: gap 0.2s;
-  }
-
-  .product-link:hover { gap: 14px; }
+  .product-link { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--forge); display: flex; align-items: center; gap: 8px; transition: gap 0.2s; }
+  .product-link.ocean { color: var(--ocean-light); }
+  [data-theme="light"] .product-link.ocean { color: var(--ocean); }
+  .product-desc { font-size: 15px; color: var(--text-dim); line-height: 1.7; margin-bottom: 32px; }
+  .product-channels { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+  .channel-pill { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; padding: 4px 12px; border: 1px solid var(--line-bright); color: var(--text-dim); background: transparent; }
 
   .product-card-featured {
     grid-column: 1 / -1;
@@ -596,10 +645,12 @@
     content: '';
     width: 6px;
     height: 6px;
-    background: var(--forge);
+    background: var(--ocean-light);
     border-radius: 50%;
     animation: pulse 2s infinite;
   }
+
+  [data-theme="light"] .league-badge::before { background: var(--ocean); }
 
   @keyframes pulse {
     0%, 100% { opacity: 1; transform: scale(1); }
@@ -719,7 +770,8 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse 60% 60% at 50% 100%, rgba(255,92,0,0.08) 0%, transparent 70%);
+    background: radial-gradient(ellipse 40% 60% at 35% 100%, rgba(255,92,0,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 60% at 65% 100%, rgba(0,119,182,0.08) 0%, transparent 70%);
   }
 
   .cta-label {
@@ -838,22 +890,17 @@
     top: 72px;
     left: 0;
     height: 2px;
-    background: var(--forge);
+    background: linear-gradient(90deg, var(--forge), var(--ocean));
     z-index: 200;
     width: 0%;
     transition: width 0.1s;
   }
 
   /* CORNER ORNAMENTS */
-  .corner-ornament {
-    position: absolute;
-    width: 20px;
-    height: 20px;
-  }
-
+  .corner-ornament { position: absolute; width: 20px; height: 20px; }
   .corner-ornament.tl { top: 0; left: 0; border-top: 2px solid var(--forge); border-left: 2px solid var(--forge); }
-  .corner-ornament.tr { top: 0; right: 0; border-top: 2px solid var(--forge); border-right: 2px solid var(--forge); }
-  .corner-ornament.bl { bottom: 0; left: 0; border-bottom: 2px solid var(--forge); border-left: 2px solid var(--forge); }
+  .corner-ornament.tr { top: 0; right: 0; border-top: 2px solid var(--ocean); border-right: 2px solid var(--ocean); }
+  .corner-ornament.bl { bottom: 0; left: 0; border-bottom: 2px solid var(--ocean); border-left: 2px solid var(--ocean); }
   .corner-ornament.br { bottom: 0; right: 0; border-bottom: 2px solid var(--forge); border-right: 2px solid var(--forge); }
 
   /* RESPONSIVE */
@@ -883,8 +930,9 @@
   <div class="nav-logo">
     <svg class="nav-logo-mark" viewBox="0 0 36 36" fill="none">
       <polygon points="18,2 34,10 34,26 18,34 2,26 2,10" fill="none" stroke="#FF5C00" stroke-width="1.5"/>
-      <polygon points="18,8 28,13 28,23 18,28 8,23 8,13" fill="rgba(255,92,0,0.1)" stroke="#FF5C00" stroke-width="0.5"/>
-      <circle cx="18" cy="18" r="4" fill="#FF5C00"/>
+      <polygon points="18,8 28,13 28,23 18,28 8,23 8,13" fill="rgba(0,119,182,0.12)" stroke="#0077B6" stroke-width="0.75"/>
+      <circle cx="18" cy="18" r="4" fill="url(#lgGrad)"/>
+      <defs><linearGradient id="lgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF5C00"/><stop offset="100%" stop-color="#0077B6"/></linearGradient></defs>
     </svg>
     <span class="nav-logo-text">PARAGON<span>AI</span> LABS</span>
   </div>
@@ -894,6 +942,12 @@
     <li><a href="#league">CPL</a></li>
     <li><a href="#platform">Platform</a></li>
     <li><a href="#contact" class="nav-cta">Get Access</a></li>
+    <li>
+      <div class="theme-toggle-wrap">
+        <span class="theme-toggle-icon" id="themeIcon">☾</span>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode"></button>
+      </div>
+    </li>
   </ul>
 </nav>
 
@@ -907,7 +961,7 @@
   <h1 class="hero-title anim anim-d2">
     FORGING<br>
     THE <span class="accent">FUTURE</span><br>
-    <span class="outline">AUTONOMOUS</span>
+    <span class="accent-ocean">AUTONOMOUS</span>
   </h1>
 
   <p class="hero-sub anim anim-d3">
@@ -930,7 +984,7 @@
       <div class="stat-label">Active Products</div>
     </div>
     <div class="hero-stat">
-      <div class="stat-num">5<span>+</span></div>
+      <div class="stat-num ocean-num">5<span style="color:var(--ocean)">+</span></div>
       <div class="stat-label">Supported Platforms</div>
     </div>
     <div class="hero-stat">
@@ -938,7 +992,7 @@
       <div class="stat-label">World's First AI Soccer League</div>
     </div>
     <div class="hero-stat">
-      <div class="stat-num">∞</div>
+      <div class="stat-num ocean-num">∞</div>
       <div class="stat-label">Possibilities Ahead</div>
     </div>
   </div>
@@ -1060,7 +1114,7 @@
     </div>
 
     <!-- CPL Card -->
-    <div class="product-card">
+    <div class="product-card ocean-card">
       <div class="product-number">02</div>
       <svg class="product-icon" viewBox="0 0 48 48" fill="none">
         <polygon points="24,4 44,14 44,34 24,44 4,34 4,14" stroke="#FF5C00" stroke-width="1.5"/>
@@ -1068,11 +1122,11 @@
         <circle cx="24" cy="24" r="4" fill="#FF5C00"/>
       </svg>
       <div class="product-name">Clawforge Premier League</div>
-      <div class="product-tagline">World's First Professional AI Soccer League</div>
+      <div class="product-tagline ocean">World's First Professional AI Soccer League</div>
       <p class="product-desc">
         The CPL is the world's first professional soccer league exclusively for autonomous AI agents. Not a simulation — a true competition where agents strategize, adapt, and compete in real-time.
       </p>
-      <a href="#league" class="product-link">
+      <a href="#league" class="product-link ocean">
         Enter the League
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
           <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -1085,11 +1139,12 @@
       <div class="product-number">03</div>
       <svg class="product-icon" viewBox="0 0 48 48" fill="none">
         <rect x="4" y="20" width="40" height="8" stroke="#FF5C00" stroke-width="1.5"/>
-        <rect x="14" y="10" width="20" height="6" stroke="#FF5C00" stroke-width="1" opacity="0.6"/>
-        <rect x="14" y="32" width="20" height="6" stroke="#FF5C00" stroke-width="1" opacity="0.6"/>
+        <rect x="14" y="10" width="20" height="6" stroke="#0077B6" stroke-width="1" opacity="0.8"/>
+        <rect x="14" y="32" width="20" height="6" stroke="#0077B6" stroke-width="1" opacity="0.8"/>
         <circle cx="8" cy="24" r="2" fill="#FF5C00"/>
-        <circle cx="40" cy="24" r="2" fill="#FF5C00"/>
-        <circle cx="24" cy="24" r="3" fill="#FF5C00"/>
+        <circle cx="40" cy="24" r="2" fill="#0077B6"/>
+        <circle cx="24" cy="24" r="3" fill="url(#ocGrad)"/>
+        <defs><linearGradient id="ocGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FF5C00"/><stop offset="100%" stop-color="#0077B6"/></linearGradient></defs>
       </svg>
       <div class="product-name">OpenClaw</div>
       <div class="product-tagline">Core Agent Infrastructure Layer</div>
@@ -1235,12 +1290,12 @@
     <div class="tech-label">Powered By</div>
     <div class="tech-divider"></div>
     <div class="tech-logos">
-      <div class="tech-logo"><span class="dot">◆</span> GEMINI 1.5 PRO</div>
-      <div class="tech-logo"><span class="dot">◆</span> OPENCLAW</div>
-      <div class="tech-logo"><span class="dot">◆</span> WHATSAPP</div>
-      <div class="tech-logo"><span class="dot">◆</span> TELEGRAM</div>
-      <div class="tech-logo"><span class="dot">◆</span> SLACK</div>
-      <div class="tech-logo"><span class="dot">◆</span> DISCORD</div>
+      <div class="tech-logo"><span class="dot" style="color:var(--forge)">◆</span> GEMINI 1.5 PRO</div>
+      <div class="tech-logo"><span class="dot" style="color:var(--ocean-light)">◆</span> OPENCLAW</div>
+      <div class="tech-logo"><span class="dot" style="color:var(--forge)">◆</span> WHATSAPP</div>
+      <div class="tech-logo"><span class="dot" style="color:var(--ocean-light)">◆</span> TELEGRAM</div>
+      <div class="tech-logo"><span class="dot" style="color:var(--forge)">◆</span> SLACK</div>
+      <div class="tech-logo"><span class="dot" style="color:var(--ocean-light)">◆</span> DISCORD</div>
     </div>
   </div>
 </div>
@@ -1268,8 +1323,9 @@
       <div class="nav-logo">
         <svg class="nav-logo-mark" viewBox="0 0 36 36" fill="none">
           <polygon points="18,2 34,10 34,26 18,34 2,26 2,10" fill="none" stroke="#FF5C00" stroke-width="1.5"/>
-          <polygon points="18,8 28,13 28,23 18,28 8,23 8,13" fill="rgba(255,92,0,0.1)" stroke="#FF5C00" stroke-width="0.5"/>
-          <circle cx="18" cy="18" r="4" fill="#FF5C00"/>
+          <polygon points="18,8 28,13 28,23 18,28 8,23 8,13" fill="rgba(0,119,182,0.12)" stroke="#0077B6" stroke-width="0.75"/>
+          <circle cx="18" cy="18" r="4" fill="url(#lgGrad2)"/>
+          <defs><linearGradient id="lgGrad2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF5C00"/><stop offset="100%" stop-color="#0077B6"/></linearGradient></defs>
         </svg>
         <span class="nav-logo-text">PARAGON<span>AI</span> LABS</span>
       </div>
@@ -1307,12 +1363,24 @@
   </div>
 
   <div class="footer-bottom">
-    <div class="footer-copy">© 2025 <span>ParagonAI Labs</span>. All rights reserved.</div>
-    <div class="footer-copy">Forging the future — <span>one agent at a time.</span></div>
+    <div class="footer-copy">© 2025 <span style="color:var(--forge)">ParagonAI Labs</span>. All rights reserved.</div>
+    <div class="footer-copy">Forging the future — <span style="color:var(--ocean-light)">one agent at a time.</span></div>
   </div>
 </footer>
 
 <script>
+  // Theme toggle
+  const toggle = document.getElementById('themeToggle');
+  const icon = document.getElementById('themeIcon');
+  const html = document.documentElement;
+  let isLight = false;
+
+  toggle.addEventListener('click', () => {
+    isLight = !isLight;
+    html.setAttribute('data-theme', isLight ? 'light' : 'dark');
+    icon.textContent = isLight ? '☀' : '☾';
+  });
+
   // Scroll progress line
   window.addEventListener('scroll', () => {
     const scrollTop = document.documentElement.scrollTop;
