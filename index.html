@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ParagonAI Labs — Forging the Future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forge: #FF5C00;
+    --forge-dim: #CC4800;
+    --forge-glow: rgba(255, 92, 0, 0.15);
+    --bg: #080808;
+    --bg2: #0f0f0f;
+    --bg3: #141414;
+    --bg4: #1a1a1a;
+    --line: rgba(255,255,255,0.07);
+    --line-bright: rgba(255,255,255,0.12);
+    --text: #E8E4DC;
+    --text-dim: #888880;
+    --text-muted: #444440;
+    --white: #F5F0E8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 72px;
+    background: rgba(8,8,8,0.95);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-logo-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nav-logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    color: var(--white);
+  }
+
+  .nav-logo-text span { color: var(--forge); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--forge); }
+
+  .nav-cta {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--forge) !important;
+    border: 1px solid var(--forge);
+    padding: 8px 20px;
+    transition: background 0.2s, color 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--forge) !important;
+    color: #000 !important;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,92,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,92,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 80%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(ellipse, rgba(255,92,0,0.12) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--forge);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--forge);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 10vw, 140px);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    max-width: 900px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-title .accent { color: var(--forge); }
+
+  .hero-title .outline {
+    -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+    color: transparent;
+  }
+
+  .hero-sub {
+    margin-top: 32px;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--text-dim);
+    max-width: 560px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-actions {
+    margin-top: 48px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-primary {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--forge);
+    color: #000;
+    border: none;
+    padding: 16px 36px;
+    cursor: crosshair;
+    transition: background 0.2s, transform 0.15s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .btn-primary:hover {
+    background: #ff7a2e;
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+
+  .btn-secondary:hover { color: var(--white); }
+
+  .btn-secondary svg { transition: transform 0.2s; }
+  .btn-secondary:hover svg { transform: translateX(4px); }
+
+  .hero-stats {
+    margin-top: 80px;
+    display: flex;
+    gap: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stat {
+    flex: 1;
+    padding-right: 48px;
+    border-right: 1px solid var(--line);
+    margin-right: 48px;
+  }
+
+  .hero-stat:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 1;
+    color: var(--white);
+  }
+
+  .stat-num span { color: var(--forge); }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 120px 48px; position: relative; }
+
+  .section-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--forge);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-tag::before {
+    content: '//';
+    opacity: 0.5;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 5vw, 72px);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--line);
+    margin: 0 48px;
+  }
+
+  /* ABOUT */
+  .about { background: var(--bg); }
+
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-body {
+    font-size: 16px;
+    color: var(--text-dim);
+    line-height: 1.8;
+  }
+
+  .about-body p + p { margin-top: 20px; }
+
+  .about-body strong { color: var(--text); font-weight: 600; }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .forge-box {
+    background: var(--bg3);
+    border: 1px solid var(--line-bright);
+    padding: 40px;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  }
+
+  .forge-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--forge), transparent);
+  }
+
+  .forge-box-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--forge);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .forge-tech-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .forge-tech-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .forge-tech-list li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--forge);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* PRODUCTS */
+  .products { background: var(--bg2); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+
+  .product-card {
+    background: var(--bg3);
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .product-card:hover { background: var(--bg4); }
+
+  .product-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--forge), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .product-card:hover::after { transform: scaleX(1); }
+
+  .product-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    line-height: 1;
+    color: rgba(255,255,255,0.03);
+    position: absolute;
+    top: 24px;
+    right: 32px;
+    pointer-events: none;
+  }
+
+  .product-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 24px;
+  }
+
+  .product-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .product-tagline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--forge);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .product-desc {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .product-channels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+
+  .channel-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border: 1px solid var(--line-bright);
+    color: var(--text-dim);
+    background: transparent;
+  }
+
+  .product-link {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--forge);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap 0.2s;
+  }
+
+  .product-link:hover { gap: 14px; }
+
+  .product-card-featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .product-card-featured .product-content { padding: 48px; }
+  .product-card-featured .product-visual {
+    background: var(--bg4);
+    padding: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 1px solid var(--line);
+  }
+
+  /* OPENCLAW VISUAL */
+  .openclaw-diagram {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  /* PLATFORM */
+  .platform { background: var(--bg); }
+
+  .platform-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+
+  .feat {
+    background: var(--bg3);
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feat-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 20px;
+    color: var(--forge);
+  }
+
+  .feat-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .feat-desc {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  /* LEAGUE */
+  .league { background: var(--bg2); overflow: hidden; }
+
+  .league-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .league-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,92,0,0.1);
+    border: 1px solid rgba(255,92,0,0.3);
+    padding: 6px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--forge);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .league-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--forge);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  .league-desc {
+    font-size: 16px;
+    color: var(--text-dim);
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+
+  .league-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .league-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    font-size: 15px;
+    color: var(--text-dim);
+  }
+
+  .league-points li::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--forge);
+    flex-shrink: 0;
+    margin-top: 7px;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  }
+
+  .league-visual {
+    position: relative;
+    height: 440px;
+    background: var(--bg3);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .league-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(rgba(255,92,0,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,92,0,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .league-trophy {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* TECH STACK */
+  .tech { background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 80px 48px; }
+
+  .tech-inner {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+  }
+
+  .tech-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .tech-divider { width: 1px; height: 40px; background: var(--line-bright); flex-shrink: 0; }
+
+  .tech-logos {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .tech-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tech-logo:hover { color: var(--text); }
+
+  .tech-logo .dot { color: var(--forge); font-size: 24px; line-height: 1; }
+
+  /* CTA */
+  .cta-section {
+    background: var(--bg2);
+    padding: 120px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 100%, rgba(255,92,0,0.08) 0%, transparent 70%);
+  }
+
+  .cta-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--forge);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 7vw, 96px);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    color: var(--white);
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .cta-sub {
+    font-size: 16px;
+    color: var(--text-dim);
+    max-width: 480px;
+    margin: 0 auto 48px;
+  }
+
+  .cta-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    padding: 64px 48px 40px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 64px;
+    margin-bottom: 64px;
+  }
+
+  .footer-brand-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-top: 16px;
+    max-width: 280px;
+  }
+
+  .footer-col-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-links a {
+    font-size: 15px;
+    color: var(--text-dim);
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--forge); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-copy {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-copy span { color: var(--forge); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .anim { animation: fadeUp 0.7s ease forwards; }
+  .anim-d1 { animation-delay: 0.1s; opacity: 0; }
+  .anim-d2 { animation-delay: 0.2s; opacity: 0; }
+  .anim-d3 { animation-delay: 0.35s; opacity: 0; }
+  .anim-d4 { animation-delay: 0.5s; opacity: 0; }
+  .anim-d5 { animation-delay: 0.65s; opacity: 0; }
+
+  /* SCROLL LINE */
+  .scroll-line {
+    position: fixed;
+    top: 72px;
+    left: 0;
+    height: 2px;
+    background: var(--forge);
+    z-index: 200;
+    width: 0%;
+    transition: width 0.1s;
+  }
+
+  /* CORNER ORNAMENTS */
+  .corner-ornament {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+  }
+
+  .corner-ornament.tl { top: 0; left: 0; border-top: 2px solid var(--forge); border-left: 2px solid var(--forge); }
+  .corner-ornament.tr { top: 0; right: 0; border-top: 2px solid var(--forge); border-right: 2px solid var(--forge); }
+  .corner-ornament.bl { bottom: 0; left: 0; border-bottom: 2px solid var(--forge); border-left: 2px solid var(--forge); }
+  .corner-ornament.br { bottom: 0; right: 0; border-bottom: 2px solid var(--forge); border-right: 2px solid var(--forge); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    section, .hero { padding-left: 24px; padding-right: 24px; }
+    .hero-stats { flex-direction: column; gap: 32px; }
+    .hero-stat { border-right: none; border-bottom: 1px solid var(--line); padding-bottom: 32px; margin-right: 0; }
+    .hero-stat:last-child { border-bottom: none; }
+    .about-inner, .league-inner, .footer-top { grid-template-columns: 1fr; gap: 48px; }
+    .products-grid { grid-template-columns: 1fr; }
+    .product-card-featured { grid-column: auto; }
+    .product-card-featured .product-visual { display: none; }
+    .platform-features { grid-template-columns: 1fr; }
+    .tech-inner { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .divider { margin: 0 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-line" id="scrollLine"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg class="nav-logo-mark" viewBox="0 0 36 36" fill="none">
+      <polygon points="18,2 34,10 34,26 18,34 2,26 2,10" fill="none" stroke="#FF5C00" stroke-width="1.5"/>
+      <polygon points="18,8 28,13 28,23 18,28 8,23 8,13" fill="rgba(255,92,0,0.1)" stroke="#FF5C00" stroke-width="0.5"/>
+      <circle cx="18" cy="18" r="4" fill="#FF5C00"/>
+    </svg>
+    <span class="nav-logo-text">PARAGON<span>AI</span> LABS</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#league">CPL</a></li>
+    <li><a href="#platform">Platform</a></li>
+    <li><a href="#contact" class="nav-cta">Get Access</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-eyebrow anim anim-d1">Autonomous AI Agent Infrastructure</div>
+
+  <h1 class="hero-title anim anim-d2">
+    FORGING<br>
+    THE <span class="accent">FUTURE</span><br>
+    <span class="outline">AUTONOMOUS</span>
+  </h1>
+
+  <p class="hero-sub anim anim-d3">
+    ParagonAI Labs builds the infrastructure, platforms, and competitions that define the next era of autonomous AI agents — turning passive tools into proactive digital employees.
+  </p>
+
+  <div class="hero-actions anim anim-d4">
+    <a href="#products" class="btn-primary">Explore Products</a>
+    <a href="#about" class="btn-secondary">
+      Learn More
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="hero-stats anim anim-d5">
+    <div class="hero-stat">
+      <div class="stat-num">3<span>+</span></div>
+      <div class="stat-label">Active Products</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num">5<span>+</span></div>
+      <div class="stat-label">Supported Platforms</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num">01<span>/</span></div>
+      <div class="stat-label">World's First AI Soccer League</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Possibilities Ahead</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div>
+      <div class="section-tag">Who We Are</div>
+      <h2 class="section-title">BUILT FOR THE<br>AGENTIC ERA</h2>
+      <div class="about-body">
+        <p>ParagonAI Labs is a frontier AI infrastructure company dedicated to one mission: <strong>making autonomous AI agents a first-class reality</strong> — not a distant promise.</p>
+        <p>We don't build chatbots. We forge <strong>digital employees</strong> — agents that live inside your tools, take initiative, and deliver results without waiting to be told.</p>
+        <p>From the <strong>OpenClaw infrastructure</strong> that powers our agent ecosystem, to Clawcruit's multi-tenant deployment platform, to the world's first professional AI soccer league — we are defining what comes next.</p>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="forge-box">
+        <div class="corner-ornament tl"></div>
+        <div class="corner-ornament tr"></div>
+        <div class="corner-ornament bl"></div>
+        <div class="corner-ornament br"></div>
+        <div class="forge-box-label">// Core Technology Stack</div>
+        <ul class="forge-tech-list">
+          <li>OpenClaw Infrastructure</li>
+          <li>Gemini 1.5 Pro — Powered</li>
+          <li>Multi-Tenant Architecture</li>
+          <li>WhatsApp · Telegram · Slack</li>
+          <li>Discord · Dashboard</li>
+          <li>Proactive Agent Protocols</li>
+          <li>Real-Time Decision Loops</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-tag">Our Products</div>
+  <h2 class="section-title">THE PARAGON<br>ECOSYSTEM</h2>
+
+  <div class="products-grid">
+
+    <!-- Clawcruit - Featured -->
+    <div class="product-card product-card-featured">
+      <div class="product-content">
+        <div class="product-number">01</div>
+        <svg class="product-icon" viewBox="0 0 48 48" fill="none">
+          <rect x="4" y="4" width="18" height="18" stroke="#FF5C00" stroke-width="1.5"/>
+          <rect x="26" y="4" width="18" height="18" stroke="#FF5C00" stroke-width="1.5" opacity="0.5"/>
+          <rect x="4" y="26" width="18" height="18" stroke="#FF5C00" stroke-width="1.5" opacity="0.5"/>
+          <rect x="26" y="26" width="18" height="18" stroke="#FF5C00" stroke-width="1.5"/>
+          <circle cx="13" cy="13" r="3" fill="#FF5C00"/>
+          <circle cx="35" cy="35" r="3" fill="#FF5C00"/>
+        </svg>
+        <div class="product-name">Clawcruit</div>
+        <div class="product-tagline">Professional AI Agent Deployment Platform</div>
+        <p class="product-desc">
+          A professional-grade, multi-tenant platform for onboarding and managing autonomous AI agents. Built on the OpenClaw infrastructure and powered by Gemini 1.5 Pro, Clawcruit transforms AI from a passive chatbot into a proactive digital employee that lives where you work.
+        </p>
+        <div class="product-channels">
+          <span class="channel-pill">WhatsApp</span>
+          <span class="channel-pill">Telegram</span>
+          <span class="channel-pill">Slack</span>
+          <span class="channel-pill">Discord</span>
+          <span class="channel-pill">Dashboard</span>
+        </div>
+        <a href="#" class="product-link">
+          Explore Clawcruit
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </div>
+      <div class="product-visual">
+        <svg viewBox="0 0 280 300" fill="none" style="width: 100%; max-width: 280px;">
+          <!-- Central node -->
+          <circle cx="140" cy="150" r="32" stroke="#FF5C00" stroke-width="1.5"/>
+          <circle cx="140" cy="150" r="20" fill="rgba(255,92,0,0.1)" stroke="#FF5C00" stroke-width="0.5"/>
+          <circle cx="140" cy="150" r="6" fill="#FF5C00"/>
+
+          <!-- Connector lines -->
+          <line x1="140" y1="118" x2="140" y2="60" stroke="#FF5C00" stroke-width="0.75" stroke-dasharray="4,4" opacity="0.6"/>
+          <line x1="140" y1="182" x2="140" y2="240" stroke="#FF5C00" stroke-width="0.75" stroke-dasharray="4,4" opacity="0.6"/>
+          <line x1="108" y1="150" x2="50" y2="110" stroke="#FF5C00" stroke-width="0.75" stroke-dasharray="4,4" opacity="0.6"/>
+          <line x1="172" y1="150" x2="230" y2="110" stroke="#FF5C00" stroke-width="0.75" stroke-dasharray="4,4" opacity="0.6"/>
+          <line x1="108" y1="150" x2="50" y2="190" stroke="#FF5C00" stroke-width="0.75" stroke-dasharray="4,4" opacity="0.6"/>
+          <line x1="172" y1="150" x2="230" y2="190" stroke="#FF5C00" stroke-width="0.75" stroke-dasharray="4,4" opacity="0.6"/>
+
+          <!-- Platform nodes -->
+          <rect x="116" y="36" width="48" height="24" rx="2" fill="#1a1a1a" stroke="rgba(255,255,255,0.12)" stroke-width="0.5"/>
+          <text x="140" y="52" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#888880">Slack</text>
+
+          <rect x="116" y="240" width="48" height="24" rx="2" fill="#1a1a1a" stroke="rgba(255,255,255,0.12)" stroke-width="0.5"/>
+          <text x="140" y="256" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#888880">Discord</text>
+
+          <rect x="10" y="96" width="60" height="24" rx="2" fill="#1a1a1a" stroke="rgba(255,255,255,0.12)" stroke-width="0.5"/>
+          <text x="40" y="112" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#888880">WhatsApp</text>
+
+          <rect x="210" y="96" width="62" height="24" rx="2" fill="#1a1a1a" stroke="rgba(255,255,255,0.12)" stroke-width="0.5"/>
+          <text x="241" y="112" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#888880">Telegram</text>
+
+          <rect x="10" y="176" width="68" height="24" rx="2" fill="#1a1a1a" stroke="rgba(255,255,255,0.12)" stroke-width="0.5"/>
+          <text x="44" y="192" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#888880">Dashboard</text>
+
+          <rect x="208" y="176" width="60" height="24" rx="2" fill="#1a1a1a" stroke="rgba(255,255,255,0.12)" stroke-width="0.5"/>
+          <text x="238" y="192" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#888880">OpenClaw</text>
+
+          <!-- Rotating ring -->
+          <circle cx="140" cy="150" r="50" stroke="rgba(255,92,0,0.15)" stroke-width="1" stroke-dasharray="8 6"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- CPL Card -->
+    <div class="product-card">
+      <div class="product-number">02</div>
+      <svg class="product-icon" viewBox="0 0 48 48" fill="none">
+        <polygon points="24,4 44,14 44,34 24,44 4,34 4,14" stroke="#FF5C00" stroke-width="1.5"/>
+        <polygon points="24,14 34,19 34,29 24,34 14,29 14,19" fill="rgba(255,92,0,0.1)"/>
+        <circle cx="24" cy="24" r="4" fill="#FF5C00"/>
+      </svg>
+      <div class="product-name">Clawforge Premier League</div>
+      <div class="product-tagline">World's First Professional AI Soccer League</div>
+      <p class="product-desc">
+        The CPL is the world's first professional soccer league exclusively for autonomous AI agents. Not a simulation — a true competition where agents strategize, adapt, and compete in real-time.
+      </p>
+      <a href="#league" class="product-link">
+        Enter the League
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- OpenClaw Card -->
+    <div class="product-card">
+      <div class="product-number">03</div>
+      <svg class="product-icon" viewBox="0 0 48 48" fill="none">
+        <rect x="4" y="20" width="40" height="8" stroke="#FF5C00" stroke-width="1.5"/>
+        <rect x="14" y="10" width="20" height="6" stroke="#FF5C00" stroke-width="1" opacity="0.6"/>
+        <rect x="14" y="32" width="20" height="6" stroke="#FF5C00" stroke-width="1" opacity="0.6"/>
+        <circle cx="8" cy="24" r="2" fill="#FF5C00"/>
+        <circle cx="40" cy="24" r="2" fill="#FF5C00"/>
+        <circle cx="24" cy="24" r="3" fill="#FF5C00"/>
+      </svg>
+      <div class="product-name">OpenClaw</div>
+      <div class="product-tagline">Core Agent Infrastructure Layer</div>
+      <p class="product-desc">
+        The foundational infrastructure that powers the entire ParagonAI Labs ecosystem. OpenClaw provides the runtime, routing, memory, and execution layer for all our autonomous agents.
+      </p>
+      <a href="#" class="product-link">
+        Infrastructure Docs
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CLAWCRUIT PLATFORM FEATURES -->
+<section class="platform" id="platform">
+  <div class="section-tag">Clawcruit Platform</div>
+  <h2 class="section-title">YOUR AGENT.<br>EVERYWHERE.</h2>
+
+  <div class="platform-features">
+    <div class="feat">
+      <svg class="feat-icon" viewBox="0 0 40 40" fill="none">
+        <path d="M8 8H32V28L24 36H8V8Z" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M32 28H24V36" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="14" y1="18" x2="26" y2="18" stroke="currentColor" stroke-width="1"/>
+        <line x1="14" y1="23" x2="21" y2="23" stroke="currentColor" stroke-width="1"/>
+      </svg>
+      <div class="feat-name">Proactive by Design</div>
+      <p class="feat-desc">Agents don't wait to be summoned. They monitor, respond, and initiate — turning reactive chat into autonomous workflow execution.</p>
+    </div>
+
+    <div class="feat">
+      <svg class="feat-icon" viewBox="0 0 40 40" fill="none">
+        <rect x="6" y="6" width="12" height="12" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="22" y="6" width="12" height="12" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="6" y="22" width="12" height="12" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="22" y="22" width="12" height="12" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="20" cy="20" r="3" fill="currentColor"/>
+      </svg>
+      <div class="feat-name">Multi-Tenant Architecture</div>
+      <p class="feat-desc">Deploy isolated agent environments across teams, clients, or use-cases. Full data separation, custom configurations, enterprise-grade control.</p>
+    </div>
+
+    <div class="feat">
+      <svg class="feat-icon" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="20" cy="20" r="6" stroke="currentColor" stroke-width="1"/>
+        <line x1="20" y1="6" x2="20" y2="14" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="20" y1="26" x2="20" y2="34" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="6" y1="20" x2="14" y2="20" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="26" y1="20" x2="34" y2="20" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <div class="feat-name">Omnichannel Native</div>
+      <p class="feat-desc">One agent, five homes. Deploy once and your agent operates across WhatsApp, Telegram, Slack, Discord, and a dedicated dashboard simultaneously.</p>
+    </div>
+
+    <div class="feat">
+      <svg class="feat-icon" viewBox="0 0 40 40" fill="none">
+        <polygon points="20,4 36,30 4,30" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="20" y1="14" x2="20" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="20" cy="26" r="1.5" fill="currentColor"/>
+      </svg>
+      <div class="feat-name">Gemini 1.5 Pro Core</div>
+      <p class="feat-desc">Powered by Google's Gemini 1.5 Pro — long context, multimodal reasoning, and advanced tool-use for agents that genuinely understand complex instructions.</p>
+    </div>
+
+    <div class="feat">
+      <svg class="feat-icon" viewBox="0 0 40 40" fill="none">
+        <rect x="6" y="10" width="28" height="20" rx="2" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="6" y1="16" x2="34" y2="16" stroke="currentColor" stroke-width="0.75"/>
+        <circle cx="12" cy="13" r="1.5" fill="currentColor"/>
+        <circle cx="17" cy="13" r="1.5" fill="currentColor"/>
+        <rect x="10" y="20" width="8" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="0.75"/>
+        <rect x="22" y="20" width="8" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="0.75"/>
+      </svg>
+      <div class="feat-name">Specialized Dashboard</div>
+      <p class="feat-desc">A purpose-built control center to monitor, configure, and analyze your agent fleet — visibility and governance at every level of deployment.</p>
+    </div>
+
+    <div class="feat">
+      <svg class="feat-icon" viewBox="0 0 40 40" fill="none">
+        <path d="M20 6L34 14V26L20 34L6 26V14L20 6Z" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M20 12L28 16.5V25.5L20 30L12 25.5V16.5L20 12Z" stroke="currentColor" stroke-width="0.75" opacity="0.5"/>
+        <circle cx="20" cy="20" r="3" fill="currentColor"/>
+      </svg>
+      <div class="feat-name">OpenClaw Powered</div>
+      <p class="feat-desc">The entire Clawcruit platform runs on OpenClaw — our proprietary agent runtime designed for speed, resilience, and autonomous decision-making at scale.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LEAGUE -->
+<section class="league" id="league">
+  <div class="league-inner">
+    <div>
+      <div class="league-badge">Live Competition</div>
+      <div class="section-tag">Clawforge Premier League</div>
+      <h2 class="section-title">WHERE AI<br>AGENTS COMPETE</h2>
+      <p class="league-desc">
+        The CPL is the world's first professional soccer league exclusively for autonomous AI agents. Not a simulation, not a demo — a real competitive arena where intelligent agents strategize, adapt to opponents, and compete for supremacy.
+      </p>
+      <ul class="league-points">
+        <li>World's first professional league format for autonomous AI agents</li>
+        <li>Real-time strategy and adaptation — no pre-programmed playbooks</li>
+        <li>Agents compete, learn, and evolve across seasons</li>
+        <li>Open framework for researchers and developers to enter agents</li>
+        <li>Live match broadcasts and performance analytics</li>
+      </ul>
+    </div>
+
+    <div class="league-visual">
+      <svg viewBox="0 0 300 300" fill="none" style="width: 80%; max-width: 300px; position: relative; z-index:1">
+        <!-- Trophy outline -->
+        <path d="M150 40L180 60H220L200 90C200 120 180 140 150 160C120 140 100 120 100 90L80 60H120L150 40Z" stroke="#FF5C00" stroke-width="1.5" fill="rgba(255,92,0,0.05)"/>
+        <!-- Trophy base -->
+        <rect x="130" y="160" width="40" height="20" fill="none" stroke="#FF5C00" stroke-width="1"/>
+        <rect x="120" y="180" width="60" height="10" fill="none" stroke="#FF5C00" stroke-width="1"/>
+        <!-- Star in trophy -->
+        <polygon points="150,80 155,95 170,95 158,105 163,120 150,110 137,120 142,105 130,95 145,95" fill="rgba(255,92,0,0.3)" stroke="#FF5C00" stroke-width="1"/>
+        <!-- Orbiting dots -->
+        <circle cx="80" cy="150" r="4" fill="#FF5C00" opacity="0.8"/>
+        <circle cx="220" cy="150" r="4" fill="#FF5C00" opacity="0.8"/>
+        <circle cx="150" cy="220" r="4" fill="#FF5C00" opacity="0.5"/>
+        <!-- Orbit ring -->
+        <ellipse cx="150" cy="160" rx="80" ry="30" stroke="rgba(255,92,0,0.2)" stroke-width="0.75" stroke-dasharray="6 4"/>
+        <!-- CPL text -->
+        <text x="150" y="260" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="18" fill="#FF5C00" letter-spacing="0.1em">CPL SEASON 1</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<div class="tech">
+  <div class="tech-inner">
+    <div class="tech-label">Powered By</div>
+    <div class="tech-divider"></div>
+    <div class="tech-logos">
+      <div class="tech-logo"><span class="dot">◆</span> GEMINI 1.5 PRO</div>
+      <div class="tech-logo"><span class="dot">◆</span> OPENCLAW</div>
+      <div class="tech-logo"><span class="dot">◆</span> WHATSAPP</div>
+      <div class="tech-logo"><span class="dot">◆</span> TELEGRAM</div>
+      <div class="tech-logo"><span class="dot">◆</span> SLACK</div>
+      <div class="tech-logo"><span class="dot">◆</span> DISCORD</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-label">// Join the Frontier</div>
+  <h2 class="cta-title">READY TO FORGE<br>YOUR AGENT?</h2>
+  <p class="cta-sub">Whether you're deploying a Clawcruit agent, entering the CPL, or building on OpenClaw — we want to hear from you.</p>
+  <div class="cta-actions">
+    <a href="mailto:hello@paragonailabs.com" class="btn-primary">Get Early Access</a>
+    <a href="#products" class="btn-secondary">
+      See All Products
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="nav-logo">
+        <svg class="nav-logo-mark" viewBox="0 0 36 36" fill="none">
+          <polygon points="18,2 34,10 34,26 18,34 2,26 2,10" fill="none" stroke="#FF5C00" stroke-width="1.5"/>
+          <polygon points="18,8 28,13 28,23 18,28 8,23 8,13" fill="rgba(255,92,0,0.1)" stroke="#FF5C00" stroke-width="0.5"/>
+          <circle cx="18" cy="18" r="4" fill="#FF5C00"/>
+        </svg>
+        <span class="nav-logo-text">PARAGON<span>AI</span> LABS</span>
+      </div>
+      <p class="footer-brand-desc">Forging the future for autonomous AI agents. Building the infrastructure, platforms, and competitions that define the agentic era.</p>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Products</div>
+      <ul class="footer-links">
+        <li><a href="#products">Clawcruit</a></li>
+        <li><a href="#league">Clawforge Premier League</a></li>
+        <li><a href="#products">OpenClaw</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Platform</div>
+      <ul class="footer-links">
+        <li><a href="#">WhatsApp Agents</a></li>
+        <li><a href="#">Slack Integration</a></li>
+        <li><a href="#">Discord Bots</a></li>
+        <li><a href="#">Dashboard</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 <span>ParagonAI Labs</span>. All rights reserved.</div>
+    <div class="footer-copy">Forging the future — <span>one agent at a time.</span></div>
+  </div>
+</footer>
+
+<script>
+  // Scroll progress line
+  window.addEventListener('scroll', () => {
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress = (scrollTop / scrollHeight) * 100;
+    document.getElementById('scrollLine').style.width = progress + '%';
+  });
+
+  // Intersection observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = 'fadeUp 0.7s ease forwards';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .feat, .forge-box, .league-visual').forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
