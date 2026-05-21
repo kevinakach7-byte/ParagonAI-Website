@@ -48,11 +48,11 @@
     --bg3: #E6E0D8;
     --bg4: #DDD6CC;
     --line: rgba(0,0,0,0.07);
-    --line-bright: rgba(0,0,0,0.12);
-    --text: #1A1814;
-    --text-dim: #5C5850;
-    --text-muted: #9C9890;
-    --white: #1A1814;
+    --line-bright: rgba(0,0,0,0.15);
+    --text: #0F0D0A;
+    --text-dim: #2E2B26;
+    --text-muted: #6B665E;
+    --white: #0F0D0A;
   }
 
   [data-theme="light"] body::before { opacity: 0.15; }
@@ -539,19 +539,12 @@
     display: block;
   }
 
-  /* Clawcruit: white bg logo — invert in dark mode to remove white box */
+  /* Clawcruit: white bg logo */
   .product-logo-img--light {
     border-radius: 10px;
-    background: transparent;
-    mix-blend-mode: normal;
-    filter: none;
   }
 
-  [data-theme="light"] .product-logo-img--light {
-    filter: none;
-  }
-
-  /* In dark mode, use mix-blend-mode to drop the white bg */
+  /* Dark mode: screen blend drops the white bg */
   :not([data-theme="light"]) .product-logo-img--light {
     mix-blend-mode: screen;
   }
@@ -637,8 +630,38 @@
   .product-link.ocean { color: var(--ocean-light); }
   [data-theme="light"] .product-link.ocean { color: var(--ocean); }
   .product-desc { font-size: 15px; color: var(--text-dim); line-height: 1.7; margin-bottom: 32px; }
-  .product-channels { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
-  .channel-pill { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; padding: 4px 12px; border: 1px solid var(--line-bright); color: var(--text-dim); background: transparent; }
+  .product-channels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+    max-height: 120px;
+    overflow: hidden;
+    position: relative;
+  }
+  .product-channels.expanded { max-height: none; }
+  .product-channels::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 32px;
+    background: linear-gradient(transparent, var(--bg3));
+    pointer-events: none;
+  }
+  .product-channels.expanded::after { display: none; }
+  .channel-pill { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; padding: 4px 12px; border: 1px solid var(--line-bright); color: var(--text-dim); background: transparent; white-space: nowrap; }
+  .channel-pills-toggle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--forge);
+    cursor: crosshair;
+    background: none;
+    border: none;
+    padding: 0;
+    margin-bottom: 32px;
+    display: block;
+    letter-spacing: 0.08em;
+  }
 
   .product-card-featured {
     grid-column: 1 / -1;
@@ -647,7 +670,11 @@
     gap: 0;
   }
 
-  .product-card-featured .product-content { padding: 48px; }
+  .product-card-featured .product-content {
+    padding: 48px;
+    text-align: left;
+    align-items: flex-start;
+  }
   .product-card-featured .product-visual {
     background: var(--bg4);
     padding: 48px;
@@ -819,7 +846,7 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     letter-spacing: 0.2em;
-    color: var(--text-muted);
+    color: var(--text-dim);
     text-transform: uppercase;
     white-space: nowrap;
   }
@@ -945,7 +972,7 @@
 
   .footer-brand-desc {
     font-size: 14px;
-    color: var(--text-muted);
+    color: var(--text-dim);
     line-height: 1.7;
     margin-top: 16px;
     max-width: 280px;
@@ -982,6 +1009,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
   }
 
   .footer-copy {
@@ -989,6 +1018,7 @@
     font-size: 11px;
     color: var(--text-muted);
     letter-spacing: 0.1em;
+    white-space: nowrap;
   }
 
   .footer-copy span { color: var(--forge); }
@@ -1086,6 +1116,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
+    flex-shrink: 0;
   }
 
   .social-link {
@@ -1111,10 +1142,80 @@
   .social-link:nth-child(3):hover { border-color: var(--forge); background: var(--forge-glow); }
   .social-link:nth-child(4):hover { border-color: var(--ocean); background: var(--ocean-glow); }
 
+  /* HAMBURGER */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    background: none;
+    border: 1px solid var(--line-bright);
+    padding: 6px 7px;
+    cursor: crosshair;
+    flex-shrink: 0;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    background: var(--text);
+    transition: all 0.25s;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  .nav-mobile-right { display: none; align-items: center; gap: 12px; }
+
+  /* MOBILE DRAWER */
+  .nav-drawer {
+    position: fixed;
+    top: 72px;
+    left: 0; right: 0;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--line-bright);
+    z-index: 99;
+    transform: translateY(-110%);
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    backdrop-filter: blur(16px);
+  }
+  .nav-drawer.open { transform: translateY(0); }
+  .nav-drawer-inner {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    gap: 0;
+  }
+  .nav-drawer-inner a {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    transition: color 0.2s;
+  }
+  .nav-drawer-inner a:hover { color: var(--forge); }
+  .nav-drawer-inner .drawer-cta {
+    color: var(--forge);
+    border-bottom: none;
+    margin-top: 8px;
+  }
+
+  /* MOBILE THEME TOGGLE - hide desktop one on mobile */
+  .mobile-theme-toggle { display: none; }
+
   /* RESPONSIVE */
   @media (max-width: 900px) {
     nav { padding: 0 24px; }
     .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    .nav-mobile-right { display: flex; }
+    .mobile-theme-toggle { display: flex; }
     section, .hero { padding-left: 24px; padding-right: 24px; }
     .hero-stats { flex-direction: column; gap: 32px; }
     .hero-stat { border-right: none; border-bottom: 1px solid var(--line); padding-bottom: 32px; margin-right: 0; }
@@ -1151,7 +1252,28 @@
       </div>
     </li>
   </ul>
+  <!-- Mobile hamburger -->
+  <div class="nav-mobile-right">
+    <div class="theme-toggle-wrap mobile-theme-toggle">
+      <span class="theme-toggle-icon" id="themeIconMobile">☾</span>
+      <button class="theme-toggle" id="themeToggleMobile" aria-label="Toggle theme"></button>
+    </div>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
+<!-- Mobile drawer -->
+<div class="nav-drawer" id="navDrawer">
+  <div class="nav-drawer-inner">
+    <a href="#home" onclick="closeDrawer()">Home</a>
+    <a href="#about" onclick="closeDrawer()">About</a>
+    <a href="#products" onclick="closeDrawer()">Products</a>
+    <a href="#league" onclick="closeDrawer()">CPL</a>
+    <a href="#platform" onclick="closeDrawer()">Clawcruit</a>
+    <a href="#contact" class="drawer-cta" onclick="closeDrawer()">Get Access</a>
+  </div>
+</div>
 
 <!-- HERO -->
 <section class="hero" id="home">
@@ -1619,17 +1741,36 @@
 </footer>
 
 <script>
-  // Theme toggle
-  const toggle = document.getElementById('themeToggle');
-  const icon = document.getElementById('themeIcon');
-  const html = document.documentElement;
+  // Theme toggle (desktop + mobile)
   let isLight = false;
+  function applyTheme(light) {
+    isLight = light;
+    document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
+    document.getElementById('themeIcon').textContent = light ? '☀' : '☾';
+    document.getElementById('themeIconMobile').textContent = light ? '☀' : '☾';
+  }
+  document.getElementById('themeToggle').addEventListener('click', () => applyTheme(!isLight));
+  document.getElementById('themeToggleMobile').addEventListener('click', () => applyTheme(!isLight));
 
-  toggle.addEventListener('click', () => {
-    isLight = !isLight;
-    html.setAttribute('data-theme', isLight ? 'light' : 'dark');
-    icon.textContent = isLight ? '☀' : '☾';
+  // Hamburger
+  const hamburger = document.getElementById('navHamburger');
+  const drawer = document.getElementById('navDrawer');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    drawer.classList.toggle('open');
   });
+  function closeDrawer() {
+    hamburger.classList.remove('open');
+    drawer.classList.remove('open');
+  }
+
+  // Channel pills expand
+  function togglePills() {
+    const pills = document.querySelector('.product-channels');
+    const btn = document.getElementById('pillsToggle');
+    pills.classList.toggle('expanded');
+    btn.textContent = pills.classList.contains('expanded') ? '− show less' : '+ show all channels';
+  }
 
   // Scroll progress line
   window.addEventListener('scroll', () => {
