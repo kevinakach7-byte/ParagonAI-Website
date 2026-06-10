@@ -1962,7 +1962,7 @@
       <ul class="footer-links">
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a href="https://www.linkedin.com/company/paragonai-labs/">Careers</a></li>
+        <li><a href="https://www.linkedin.com/company/121014133/admin/posted-jobs/open/">Careers</a></li>
         <li><a href="#">Blog</a></li>
       </ul>
     </div>
@@ -1991,14 +1991,35 @@
 <script>
   // Theme toggle (desktop + mobile)
   let isLight = false;
-  function applyTheme(light) {
+
+  function applyTheme(light, save) {
     isLight = light;
     document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
     document.getElementById('themeIcon').textContent = light ? '☀' : '☾';
     document.getElementById('themeIconMobile').textContent = light ? '☀' : '☾';
+    if (save) localStorage.setItem('paragonai-theme', light ? 'light' : 'dark');
   }
-  document.getElementById('themeToggle').addEventListener('click', () => applyTheme(!isLight));
-  document.getElementById('themeToggleMobile').addEventListener('click', () => applyTheme(!isLight));
+
+  // On load: check localStorage first, then system preference
+  (function () {
+    const saved = localStorage.getItem('paragonai-theme');
+    if (saved) {
+      applyTheme(saved === 'light', false);
+    } else {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(!prefersDark, false);
+    }
+  })();
+
+  // Keep in sync if system preference changes and user hasn't manually chosen
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+    if (!localStorage.getItem('paragonai-theme')) {
+      applyTheme(!e.matches, false);
+    }
+  });
+
+  document.getElementById('themeToggle').addEventListener('click', () => applyTheme(!isLight, true));
+  document.getElementById('themeToggleMobile').addEventListener('click', () => applyTheme(!isLight, true));
 
   // Hamburger
   const hamburger = document.getElementById('navHamburger');
